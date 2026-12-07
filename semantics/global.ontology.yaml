@@ -788,7 +788,7 @@ ontology:
       ed:relationship_type: "memberOf"
 - concept: "Sales/Order"
   type: "EntityType"
-  description: "A customer order, placed in the shop or by phone."
+  description: "An order as the branch words it."
   iri: "http://entropy-data.com/ontologies/global/Sales/Order"
   identify_by:
   - "order_id"
