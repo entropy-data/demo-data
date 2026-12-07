@@ -86,7 +86,7 @@ ontology:
     ed:description@fr: "Champs de métadonnées du pipeline de données communs à de nombreuses tables, tels que les horodatages d'ingestion et de traitement."
 - concept: "B2C/CustomerEmail"
   type: "ValueType"
-  description: "The email address of a B2C customer."
+  description: "The email address of a B2C customer, verified at registration."
   iri: "http://entropy-data.com/ontologies/global/B2C/CustomerEmail"
   extends:
   - "String"
@@ -95,7 +95,7 @@ ontology:
     ed:label@de: "Kunden-E-Mail"
     ed:label@fr: "E-mail du client"
     ed:shared: true
-    ed:classification: "Restricted"
+    ed:classification: "Confidential"
     ed:examples:
     - "mail@example.com"
     ed:pattern: "^.*@.*$"
@@ -504,7 +504,7 @@ ontology:
       ed:relationship_type: "memberOf"
 - concept: "B2C/Customer"
   type: "EntityType"
-  description: "A natural person who buys in the online shop for private use, with a registered account or as a guest."
+  description: "A natural person who buys in the online shop for private use, with a registered account."
   iri: "http://entropy-data.com/ontologies/global/B2C/Customer"
   identify_by:
   - "customer_id"
@@ -558,14 +558,6 @@ ontology:
     multiplicity: "ManyToOne"
     verbalizes:
     - "{B2C/Customer} has {B2C/Customer.DateOfBirth}"
-    annotations:
-      ed:relationship_type: "hasProperty"
-  - name: "gender"
-    roles:
-    - concept: "B2C/Customer.Gender"
-    multiplicity: "ManyToOne"
-    verbalizes:
-    - "{B2C/Customer} has {B2C/Customer.Gender}"
     annotations:
       ed:relationship_type: "hasProperty"
   - name: "preferred_language"
@@ -1762,7 +1754,7 @@ ontology:
     ed:description@fr: "Numéro D-U-N-S à neuf chiffres de Dun & Bradstreet. Sert à rapprocher l'entreprise entre les systèmes et aux contrôles de solvabilité."
 - concept: "B2C/Customer.FirstName"
   type: "ValueType"
-  description: "Given name as provided at registration."
+  description: "Given name as the customer entered it at registration."
   iri: "http://entropy-data.com/ontologies/global/B2C/Customer.FirstName"
   extends:
   - "String"
@@ -1776,26 +1768,6 @@ ontology:
     - "John"
     ed:description@de: "Vorname, wie bei der Registrierung angegeben."
     ed:description@fr: "Prénom fourni lors de l'enregistrement."
-- concept: "B2C/Customer.Gender"
-  type: "ValueType"
-  description: "Self-declared gender. Optional at registration."
-  iri: "http://entropy-data.com/ontologies/global/B2C/Customer.Gender"
-  extends:
-  - "String"
-  annotations:
-    ed:label: "Gender"
-    ed:label@de: "Geschlecht"
-    ed:label@fr: "Genre"
-    ed:classification: "Restricted"
-    ed:examples:
-    - "female"
-    ed:enum:
-    - "female"
-    - "male"
-    - "diverse"
-    - "undisclosed"
-    ed:description@de: "Selbstangegebenes Geschlecht. Optional bei der Registrierung."
-    ed:description@fr: "Genre auto-déclaré. Facultatif lors de l'enregistrement."
 - concept: "Catalog/Article.Gtin"
   type: "ValueType"
   description: "Global Trade Item Number (EAN/UPC) encoded on the article's barcode."
