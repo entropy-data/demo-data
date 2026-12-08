@@ -382,7 +382,7 @@ ontology:
       ed:relationship_type: "memberOf"
 - concept: "B2B/Customer"
   type: "EntityType"
-  description: "A company or public institution that buys in the online shop for its business, on invoice and under negotiated payment terms."
+  description: "Carried into a branch 1796735875608"
   iri: "http://entropy-data.com/ontologies/global/B2B/Customer"
   identify_by:
   - "account_number"
