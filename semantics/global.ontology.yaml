@@ -168,10 +168,10 @@ ontology:
       ed:relationship_type: "memberOf"
 - concept: "Sales/OrderId"
   type: "ValueType"
-  description: "The user-facing ID that identifies an order in the online shop. Also used for support requests."
+  description: "The user-facing ID that identifies an order in the online shop. Also used for support requests. 1"
   iri: "http://entropy-data.com/ontologies/global/Sales/OrderId"
   extends:
-  - "String"
+  - "Integer"
   annotations:
     ed:label: "Order ID"
     ed:label@de: "Bestell-ID"
